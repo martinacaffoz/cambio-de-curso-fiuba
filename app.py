@@ -4,6 +4,37 @@ import os
 import uuid
 from datetime import datetime, timedelta
 
+MATERIAS = [
+    "ANÁLISIS MATEMÁTICO II (CB001)",
+    "FÍSICA DE LOS SISTEMAS DE PARTÍCULAS (CB020)",
+    "PRINCIPIOS DE INGENIERÍA INDUSTRIAL (TB010)",
+    "ÁLGEBRA LINEAL (CB002)",
+    "QUÍMICA BÁSICA (CB040)",
+    "ESTÁTICA Y RESISTENCIA DE MATERIALES (TB011)",
+    "ORGANIZACIÓN Y DIRECCIÓN EMPRESARIA (TA010)",
+    "PROBABILIDAD (CB004)",
+    "ECONOMÍA (TC010)",
+    "MATERIALES Y APLICACIONES I (TB012)",
+    "TRANSFORMACIÓN DE LA ENERGÍA (TB013)",
+    "ELECTRICIDAD Y MAGNETISMO (CB022)",
+    "DESARROLLO ECONÓMICO (TC011)",
+    "ESTADÍSTICA APLICADA (TB014)",
+    "GESTIÓN INTEGRAL DE LA CADENA DE VALOR (TA011)",
+    "ELECTROTECNIA, MÁQUINAS E INSTALACIONES ELÉCTRICAS (TB015)",
+    "INVESTIGACIÓN OPERATIVA (TA012)",
+    "SISTEMAS CONTABLES Y GESTIÓN DE COSTOS (TA013)",
+    "INDUSTRIAS DIGITALES (TC012)",
+    "INGENIERÍA AMBIENTAL, SUSTENTABILIDAD Y CUIDADO DEL PLANETA (TC004)",
+    "INGENIERÍA ECONÓMICA (TA014)",
+    "EQUIPOS Y SISTEMAS PARA AUTOMATIZACIÓN INDUSTRIAL (TB016)",
+    "INDUSTRIAS QUÍMICAS (TA015)",
+    "TRANSFORMACIÓN DE MATERIALES (TB017)",
+    "HIGIENE Y SEGURIDAD (TC003)",
+    "INDUSTRIAS EXTRACTIVAS (TA016)",
+    "PROYECTO INDUSTRIAL (TA017)",
+    "LEGISLACIÓN Y EJERCICIO PROFESIONAL (TC002)",
+]
+
 ARCHIVO = "pedidos.csv"
 COLUMNAS = ["id", "nombre", "mail", "telefono", "materia", "curso_actual", "curso_deseado", "genero", "fecha", "vencimiento", "activo"]
 DIAS_VENCIMIENTO = 15
@@ -29,7 +60,7 @@ with st.form("form_pedido"):
     nombre = st.text_input("Nombre")
     mail = st.text_input("Mail")
     telefono = st.text_input("Teléfono (opcional)")
-    materia = st.text_input("Materia (ej: Análisis Matemático II)")
+    materia = st.selectbox("Materia", MATERIAS)
     curso_actual = st.text_input("Curso actual (ej: Curso A - Turno mañana)")
     curso_deseado = st.text_input("Curso deseado (ej: Curso B - Turno tarde)")
     genero = st.selectbox("Género", ["Prefiero no decir", "Femenino", "Masculino", "Otro"])
@@ -68,7 +99,7 @@ with st.form("form_pedido"):
 st.header("Buscar pedidos compatibles")
 
 with st.form("form_busqueda"):
-    buscar_materia = st.text_input("Materia que querés buscar")
+    buscar_materia = st.selectbox("Materia que querés buscar", MATERIAS)
     buscar_curso_actual = st.text_input("Curso actual de la persona que buscás (ej: Curso B - Turno tarde)")
     buscar_curso_deseado = st.text_input("Curso deseado de la persona que buscás (ej: Curso A - Turno mañana)")
     buscar = st.form_submit_button("Buscar")
