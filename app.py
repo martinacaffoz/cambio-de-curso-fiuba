@@ -130,9 +130,9 @@ with st.form("form_busqueda"):
 
     col_bact, col_bdes = st.columns(2)
     with col_bact:
-        buscar_curso_actual = st.text_input("Curso actual de la persona que buscás (ej: Curso B - Turno tarde)")
+        buscar_curso_actual = st.text_input("Tu curso actual")
     with col_bdes:
-        buscar_curso_deseado = st.text_input("Curso deseado de la persona que buscás (ej: Curso A - Turno mañana)")
+        buscar_curso_deseado = st.text_input("Curso al que querés inscribirte")
 
     buscar = st.form_submit_button("Buscar", use_container_width=True)
 
