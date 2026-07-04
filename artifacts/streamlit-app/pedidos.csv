@@ -6,4 +6,5 @@ id,nombre,mail,telefono,materia,curso_actual,curso_deseado,genero,fecha,vencimie
 9d5804b5,n,n,,y,a,b,Prefiero no decir,2026-07-04 03:28,2026-07-19 03:28:00,True,,
 70FB8F59,martu,martu,,FISICA,A,B,Prefiero no decir,2026-07-04 03:43,2026-07-19 03:43:00,False,,
 97B3F775,FACU,FACU,,FISICA,B,A,Masculino,2026-07-04 03:44,2026-07-19 03:44:00,True,,
-,martina,mama,11,ANÁLISIS MATEMÁTICO II (CB001),A,B,Prefiero no decir,2026-07-04 03:56,2026-07-19 03:56,True,112786,MC
+,martina,mama,11.0,ANÁLISIS MATEMÁTICO II (CB001),A,B,Prefiero no decir,2026-07-04 03:56,2026-07-19 03:56:00,True,112786.0,MC
+,Martina,CC,33,ANÁLISIS MATEMÁTICO II (CB001),A,B,Prefiero no decir,2026-07-04 04:00,2026-07-19 04:00,True,112786,MC
