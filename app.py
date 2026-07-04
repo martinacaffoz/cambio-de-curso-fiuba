@@ -8,7 +8,6 @@ st.set_page_config(
 
 import pandas as pd
 import os
-import uuid
 from datetime import datetime, timedelta
 
 MATERIAS = [
@@ -43,7 +42,7 @@ MATERIAS = [
 ]
 
 ARCHIVO = "pedidos.csv"
-COLUMNAS = ["id", "nombre", "mail", "telefono", "materia", "curso_actual", "curso_deseado", "genero", "fecha", "vencimiento", "activo"]
+COLUMNAS = ["padron", "iniciales", "nombre", "mail", "telefono", "materia", "curso_actual", "curso_deseado", "genero", "fecha", "vencimiento", "activo"]
 DIAS_VENCIMIENTO = 15
 
 if not os.path.exists(ARCHIVO):
@@ -66,6 +65,8 @@ st.header("Cargar mi pedido")
 
 with st.form("form_pedido"):
     nombre = st.text_input("Nombre")
+    padron = st.text_input("Padrón")
+    iniciales = st.text_input("Iniciales (ej: JP para Juan Pérez)")
     mail = st.text_input("Mail")
     telefono = st.text_input("Teléfono (opcional)")
     materia = st.selectbox("Materia", MATERIAS)
@@ -77,17 +78,19 @@ with st.form("form_pedido"):
     enviado = st.form_submit_button("Enviar pedido")
 
     if enviado:
-        if not nombre or not mail or not materia or not curso_actual or not curso_deseado:
+        if not nombre or not padron or not iniciales or not mail or not materia or not curso_actual or not curso_deseado:
             st.error("Por favor completá todos los campos obligatorios.")
+        elif not padron.strip().isdigit():
+            st.error("El Padrón debe contener solo números.")
         elif not acepto:
             st.error("Debés aceptar que tus datos sean visibles para continuar.")
         else:
             df = cargar_datos()
-            nuevo_id = str(uuid.uuid4())[:8].upper()
             fecha = datetime.now()
             vencimiento = fecha + timedelta(days=DIAS_VENCIMIENTO)
             nueva_fila = pd.DataFrame([{
-                "id": nuevo_id,
+                "padron": padron.strip(),
+                "iniciales": iniciales.strip().upper(),
                 "nombre": nombre,
                 "mail": mail,
                 "telefono": telefono,
@@ -101,7 +104,7 @@ with st.form("form_pedido"):
             }])
             df = pd.concat([df, nueva_fila], ignore_index=True)
             df.to_csv(ARCHIVO, index=False)
-            st.success(f"¡Pedido enviado! Tu código de baja es: **{nuevo_id}**. Guardalo para poder darte de baja cuando quieras.")
+            st.success("¡Pedido enviado! Para darte de baja cuando quieras, usá tu Padrón e Iniciales.")
 
 # ─── Sección 2: Buscar pedidos compatibles ───────────────────────────────────
 st.header("Buscar pedidos compatibles")
@@ -151,17 +154,22 @@ if buscar:
 st.header("Dar de baja mi pedido")
 
 with st.form("form_baja"):
-    codigo_baja = st.text_input("Ingresá tu código de baja")
+    baja_padron = st.text_input("Padrón")
+    baja_iniciales = st.text_input("Iniciales")
     baja = st.form_submit_button("Dar de baja")
 
     if baja:
-        if not codigo_baja.strip():
-            st.error("Ingresá tu código de baja.")
+        if not baja_padron.strip() or not baja_iniciales.strip():
+            st.error("Ingresá tu Padrón e Iniciales.")
         else:
             df = cargar_datos()
-            mask = (df["id"] == codigo_baja.strip().upper()) & (df["activo"] == True)
+            mask = (
+                (df["padron"].astype(str) == baja_padron.strip()) &
+                (df["iniciales"].str.upper() == baja_iniciales.strip().upper()) &
+                (df["activo"] == True)
+            )
             if mask.sum() == 0:
-                st.error("No se encontró un pedido activo con ese código.")
+                st.error("No se encontró un pedido activo con ese Padrón e Iniciales.")
             else:
                 df.loc[mask, "activo"] = False
                 df.to_csv(ARCHIVO, index=False)
