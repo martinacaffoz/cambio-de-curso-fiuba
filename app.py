@@ -61,21 +61,36 @@ st.markdown("<p style='color:#6b7280; font-size:1rem; margin-bottom:0;'>Facultad
 st.title("Cambio de Curso")
 
 # ─── Sección 1: Cargar pedido ────────────────────────────────────────────────
-st.header("Cargar mi pedido")
+st.divider()
+st.header("📋 Cargar mi pedido")
 
 with st.form("form_pedido"):
     nombre = st.text_input("Nombre")
-    padron = st.text_input("Padrón")
-    iniciales = st.text_input("Iniciales (ej: JP para Juan Pérez)")
-    mail = st.text_input("Mail")
-    telefono = st.text_input("Teléfono (opcional)")
+
+    col_padron, col_iniciales = st.columns([2, 1])
+    with col_padron:
+        padron = st.text_input("Padrón")
+    with col_iniciales:
+        iniciales = st.text_input("Iniciales (ej: JP)")
+
+    col_mail, col_tel = st.columns([3, 2])
+    with col_mail:
+        mail = st.text_input("Mail")
+    with col_tel:
+        telefono = st.text_input("Teléfono (opcional)")
+
     materia = st.selectbox("Materia", MATERIAS)
-    curso_actual = st.text_input("Curso actual (ej: Curso A - Turno mañana)")
-    curso_deseado = st.text_input("Curso deseado (ej: Curso B - Turno tarde)")
+
+    col_actual, col_deseado = st.columns(2)
+    with col_actual:
+        curso_actual = st.text_input("Curso actual (ej: Curso A - Turno mañana)")
+    with col_deseado:
+        curso_deseado = st.text_input("Curso deseado (ej: Curso B - Turno tarde)")
+
     genero = st.selectbox("Género", ["Prefiero no decir", "Femenino", "Masculino", "Otro"])
     acepto = st.checkbox("Acepto que mis datos de contacto sean visibles para otros usuarios que busquen cambio de curso")
 
-    enviado = st.form_submit_button("Enviar pedido")
+    enviado = st.form_submit_button("Enviar pedido", use_container_width=True)
 
     if enviado:
         if not nombre or not padron or not iniciales or not mail or not materia or not curso_actual or not curso_deseado:
@@ -107,13 +122,19 @@ with st.form("form_pedido"):
             st.success("¡Pedido enviado! Para darte de baja cuando quieras, usá tu Padrón e Iniciales.")
 
 # ─── Sección 2: Buscar pedidos compatibles ───────────────────────────────────
-st.header("Buscar pedidos compatibles")
+st.divider()
+st.header("🔍 Buscar pedidos compatibles")
 
 with st.form("form_busqueda"):
     buscar_materia = st.selectbox("Materia que querés buscar", MATERIAS)
-    buscar_curso_actual = st.text_input("Curso actual de la persona que buscás (ej: Curso B - Turno tarde)")
-    buscar_curso_deseado = st.text_input("Curso deseado de la persona que buscás (ej: Curso A - Turno mañana)")
-    buscar = st.form_submit_button("Buscar")
+
+    col_bact, col_bdes = st.columns(2)
+    with col_bact:
+        buscar_curso_actual = st.text_input("Curso actual de la persona que buscás (ej: Curso B - Turno tarde)")
+    with col_bdes:
+        buscar_curso_deseado = st.text_input("Curso deseado de la persona que buscás (ej: Curso A - Turno mañana)")
+
+    buscar = st.form_submit_button("Buscar", use_container_width=True)
 
 if buscar:
     if not buscar_materia:
@@ -142,21 +163,25 @@ if buscar:
             st.success(f"Se encontraron {len(resultado)} pedido(s):")
             for _, row in resultado.iterrows():
                 with st.expander(f"{row['nombre']} — {row['materia']}"):
-                    st.write(f"**Curso actual:** {row['curso_actual']}")
-                    st.write(f"**Curso deseado:** {row['curso_deseado']}")
-                    st.write(f"**Género:** {row['genero']}")
-                    st.write(f"**Mail:** {row['mail']}")
+                    st.markdown(f"**Curso actual:** {row['curso_actual']}")
+                    st.markdown(f"**Curso deseado:** {row['curso_deseado']}")
+                    st.markdown(f"**Género:** {row['genero']}")
+                    st.markdown(f"**Mail:** {row['mail']}")
                     if row['telefono']:
-                        st.write(f"**Teléfono:** {row['telefono']}")
-                    st.write(f"**Publicado:** {row['fecha']} — Vence: {str(row['vencimiento'])[:16]}")
+                        st.markdown(f"**Teléfono:** {row['telefono']}")
+                    st.markdown(f"**Publicado:** {row['fecha']} — Vence: {str(row['vencimiento'])[:16]}")
 
 # ─── Sección 3: Dar de baja ──────────────────────────────────────────────────
-st.header("Dar de baja mi pedido")
+st.divider()
+st.header("🗑️ Dar de baja mi pedido")
 
 with st.form("form_baja"):
-    baja_padron = st.text_input("Padrón")
-    baja_iniciales = st.text_input("Iniciales")
-    baja = st.form_submit_button("Dar de baja")
+    col_bp, col_bi = st.columns(2)
+    with col_bp:
+        baja_padron = st.text_input("Padrón")
+    with col_bi:
+        baja_iniciales = st.text_input("Iniciales")
+    baja = st.form_submit_button("Dar de baja", use_container_width=True)
 
     if baja:
         if not baja_padron.strip() or not baja_iniciales.strip():
