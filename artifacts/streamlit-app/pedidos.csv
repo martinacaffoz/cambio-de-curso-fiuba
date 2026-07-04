@@ -1,8 +1,9 @@
-id,nombre,mail,telefono,materia,curso_actual,curso_deseado,genero,fecha,vencimiento,activo
-4d5a397e,m,m,9.0,1,A,B,Prefiero no decir,2026-07-04 03:16,2026-07-19 03:16:00,True
-387bc511,F,m,9.0,1,B,A,Prefiero no decir,2026-07-04 03:17,2026-07-19 03:17:00,True
-825e827c,m,m,,FISICA,A,B,Prefiero no decir,2026-07-04 03:22,2026-07-19 03:22:00,True
-5ad6b549,F,F,,FISICA,B,A,Femenino,2026-07-04 03:24,2026-07-19 03:24:00,True
-9d5804b5,n,n,,y,a,b,Prefiero no decir,2026-07-04 03:28,2026-07-19 03:28:00,True
-70FB8F59,martu,martu,,FISICA,A,B,Prefiero no decir,2026-07-04 03:43,2026-07-19 03:43:00,False
-97B3F775,FACU,FACU,,FISICA,B,A,Masculino,2026-07-04 03:44,2026-07-19 03:44:00,True
+id,nombre,mail,telefono,materia,curso_actual,curso_deseado,genero,fecha,vencimiento,activo,padron,iniciales
+4d5a397e,m,m,9.0,1,A,B,Prefiero no decir,2026-07-04 03:16,2026-07-19 03:16:00,True,,
+387bc511,F,m,9.0,1,B,A,Prefiero no decir,2026-07-04 03:17,2026-07-19 03:17:00,True,,
+825e827c,m,m,,FISICA,A,B,Prefiero no decir,2026-07-04 03:22,2026-07-19 03:22:00,True,,
+5ad6b549,F,F,,FISICA,B,A,Femenino,2026-07-04 03:24,2026-07-19 03:24:00,True,,
+9d5804b5,n,n,,y,a,b,Prefiero no decir,2026-07-04 03:28,2026-07-19 03:28:00,True,,
+70FB8F59,martu,martu,,FISICA,A,B,Prefiero no decir,2026-07-04 03:43,2026-07-19 03:43:00,False,,
+97B3F775,FACU,FACU,,FISICA,B,A,Masculino,2026-07-04 03:44,2026-07-19 03:44:00,True,,
+,martina,mama,11,ANÁLISIS MATEMÁTICO II (CB001),A,B,Prefiero no decir,2026-07-04 03:56,2026-07-19 03:56,True,112786,MC
