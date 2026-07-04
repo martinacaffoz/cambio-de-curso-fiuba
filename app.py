@@ -1,4 +1,11 @@
 import streamlit as st
+
+st.set_page_config(
+    page_title="Cambio de Curso - FIUBA",
+    page_icon="🎓",
+    layout="centered",
+)
+
 import pandas as pd
 import os
 import uuid
@@ -51,6 +58,7 @@ def cargar_datos():
         df.to_csv(ARCHIVO, index=False)
     return df
 
+st.markdown("<p style='color:#6b7280; font-size:1rem; margin-bottom:0;'>Facultad de Ingeniería - UBA</p>", unsafe_allow_html=True)
 st.title("Cambio de Curso")
 
 # ─── Sección 1: Cargar pedido ────────────────────────────────────────────────
