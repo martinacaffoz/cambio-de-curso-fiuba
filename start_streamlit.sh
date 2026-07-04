@@ -3,12 +3,19 @@
 mkdir -p ~/.streamlit
 printf '[general]\nemail = ""\n' > ~/.streamlit/credentials.toml
 
-# Wait for port 5000 to be free before starting
-for i in $(seq 1 10); do
-  if ! grep -q "00001388" /proc/net/tcp /proc/net/tcp6 2>/dev/null; then
-    break
-  fi
-  sleep 0.5
-done
+PORT="${PORT:-5000}"
 
-exec streamlit run /home/runner/workspace/app.py --server.port 5000 --server.address 0.0.0.0
+# In dev: wait for the port to be free before starting (handles rapid restarts)
+if [ "${NODE_ENV}" != "production" ]; then
+  PORT_HEX=$(printf '%08X' "$PORT")
+  for i in $(seq 1 10); do
+    if ! grep -qi "$PORT_HEX" /proc/net/tcp /proc/net/tcp6 2>/dev/null; then
+      break
+    fi
+    sleep 0.5
+  done
+fi
+
+exec streamlit run /home/runner/workspace/app.py \
+  --server.port "$PORT" \
+  --server.address 0.0.0.0
