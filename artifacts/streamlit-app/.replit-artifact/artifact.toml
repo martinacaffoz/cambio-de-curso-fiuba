@@ -1,0 +1,14 @@
+kind = "web"
+previewPath = "/"
+title = "Streamlit App"
+version = "1.0.0"
+id = "artifacts/streamlit-app"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 5000
+
+[services.development]
+run = "bash /home/runner/workspace/start_streamlit.sh"
