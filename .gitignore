@@ -1,4 +1,4 @@
-# Data file — excluded from repo (created fresh on first run)
+# Data file — created fresh on first run, never committed
 pedidos.csv
 
 # Python
@@ -6,7 +6,6 @@ __pycache__/
 *.py[cod]
 *.pyo
 *.pyd
-.Python
 *.egg-info/
 dist/
 build/
@@ -16,15 +15,33 @@ build/
 venv/
 env/
 
-# Streamlit secrets
+# Streamlit
 .streamlit/secrets.toml
+.streamlit/credentials.toml
 
 # OS
 .DS_Store
 Thumbs.db
 
-# Replit internals
+# Replit internals — not part of the app
 .replit
+.replitignore
+.npmrc
+replit.md
 replit.nix
 .local/
 .agents/
+
+# Replit monorepo scaffold — not part of the app
+package.json
+pnpm-lock.yaml
+pnpm-workspace.yaml
+tsconfig.json
+tsconfig.base.json
+pyproject.toml
+uv.lock
+main.py
+artifacts/
+lib/
+scripts/
+*.tsbuildinfo
