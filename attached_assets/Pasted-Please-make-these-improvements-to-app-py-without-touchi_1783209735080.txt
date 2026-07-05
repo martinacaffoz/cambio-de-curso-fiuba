@@ -1,0 +1,21 @@
+Please make these improvements to app.py, without touching the underlying form logic, search logic, or unsubscribe logic:
+
+1. Reorder sections: "Buscar pedidos compatibles" FIRST, then "Cargar mi pedido", then "Dar de baja mi pedido" last.
+
+2. When a search returns no results, update the message to invite the user to post their pedido below: "No hay nadie todavía con ese pedido. ¿Querés publicar el tuyo para que te encuentren cuando aparezca alguien?"
+
+3. Add a header bar at the very top of the page: dark navy blue background (#0A2A5E or similar), with the FIUBA logo (file "logo fiuba") on the left next to the text "Facultad de Ingeniería" (bold, white) and "Universidad de Buenos Aires" (smaller, lighter white) below it.
+
+4. Add a footer at the bottom of the page: light gray background, with the FIUBA logo (smaller) and "Facultad de Ingeniería / Universidad de Buenos Aires" on the left, and on the right "¿Necesitás ayuda? Contactanos" where "Contactanos" is a mailto link to mcaffoz@fi.uba.ar.
+
+5. Restyle each of the three main sections ("Buscar", "Cargar", "Dar de baja") as white cards with rounded corners and subtle shadow, each with a small icon in a light blue rounded square next to the section title, and a short accent-colored underline below the title (icons: magnifying glass for search, clipboard for cargar, trash can for dar de baja).
+
+6. Style the main submit buttons with icons: a paper-plane icon for "Enviar pedido", magnifying glass icon for "Buscar", trash icon for "Dar de baja" (using emoji icons is fine, e.g. "📨 Enviar pedido").
+
+7. Above the main title, add a small blue label text "SERVICIOS ACADÉMICOS" in caps, small font, before the big "Cambio de Curso" title.
+
+8. Expand the explanatory text below the title to cover: (a) searching is the first step, no registration needed, (b) how to search, (c) why the app exists, (d) how to unsubscribe with Padrón + Iniciales.
+
+9. Use CSS via st.markdown to style input fields with a light gray background and subtle rounded borders, consistent with a clean modern form look.
+
+Run the app afterward and confirm there are no errors before responding.

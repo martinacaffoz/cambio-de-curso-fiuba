@@ -8,45 +8,70 @@ st.set_page_config(
 
 import pandas as pd
 import os
+import base64
 from datetime import datetime, timedelta
 
+# ── Logo ──────────────────────────────────────────────────────────────────────
+def _logo_b64(height_px=None):
+    logo_path = os.path.join(
+        os.path.dirname(os.path.abspath(__file__)),
+        "attached_assets",
+        "logo_fiuba_1783172752615.png",
+    )
+    try:
+        with open(logo_path, "rb") as f:
+            b64 = base64.b64encode(f.read()).decode()
+        h = f"height:{height_px}px;" if height_px else ""
+        return f'<img src="data:image/png;base64,{b64}" style="{h}vertical-align:middle;">'
+    except Exception:
+        return ""
+
+LOGO_LG = _logo_b64(48)
+LOGO_SM = _logo_b64(30)
+
+# ── Data ──────────────────────────────────────────────────────────────────────
 MATERIAS = [
-    "ANÁLISIS MATEMÁTICO II (CB001)",
-    "FÍSICA DE LOS SISTEMAS DE PARTÍCULAS (CB020)",
-    "PRINCIPIOS DE INGENIERÍA INDUSTRIAL (TB010)",
     "ÁLGEBRA LINEAL (CB002)",
-    "QUÍMICA BÁSICA (CB040)",
-    "ESTÁTICA Y RESISTENCIA DE MATERIALES (TB011)",
-    "ORGANIZACIÓN Y DIRECCIÓN EMPRESARIA (TA010)",
-    "PROBABILIDAD (CB004)",
-    "ECONOMÍA (TC010)",
-    "MATERIALES Y APLICACIONES I (TB012)",
-    "TRANSFORMACIÓN DE LA ENERGÍA (TB013)",
-    "ELECTRICIDAD Y MAGNETISMO (CB022)",
+    "ANÁLISIS MATEMÁTICO II (CB001)",
     "DESARROLLO ECONÓMICO (TC011)",
-    "ESTADÍSTICA APLICADA (TB014)",
-    "GESTIÓN INTEGRAL DE LA CADENA DE VALOR (TA011)",
+    "ECONOMÍA (TC010)",
+    "ELECTRICIDAD Y MAGNETISMO (CB022)",
     "ELECTROTECNIA, MÁQUINAS E INSTALACIONES ELÉCTRICAS (TB015)",
-    "INVESTIGACIÓN OPERATIVA (TA012)",
-    "SISTEMAS CONTABLES Y GESTIÓN DE COSTOS (TA013)",
+    "EQUIPOS Y SISTEMAS PARA AUTOMATIZACIÓN INDUSTRIAL (TB016)",
+    "ESTADÍSTICA APLICADA (TB014)",
+    "ESTÁTICA Y RESISTENCIA DE MATERIALES (TB011)",
+    "FÍSICA DE LOS SISTEMAS DE PARTÍCULAS (CB020)",
+    "GESTIÓN INTEGRAL DE LA CADENA DE VALOR (TA011)",
+    "HIGIENE Y SEGURIDAD (TC003)",
     "INDUSTRIAS DIGITALES (TC012)",
+    "INDUSTRIAS EXTRACTIVAS (TA016)",
+    "INDUSTRIAS QUÍMICAS (TA015)",
     "INGENIERÍA AMBIENTAL, SUSTENTABILIDAD Y CUIDADO DEL PLANETA (TC004)",
     "INGENIERÍA ECONÓMICA (TA014)",
-    "EQUIPOS Y SISTEMAS PARA AUTOMATIZACIÓN INDUSTRIAL (TB016)",
-    "INDUSTRIAS QUÍMICAS (TA015)",
-    "TRANSFORMACIÓN DE MATERIALES (TB017)",
-    "HIGIENE Y SEGURIDAD (TC003)",
-    "INDUSTRIAS EXTRACTIVAS (TA016)",
-    "PROYECTO INDUSTRIAL (TA017)",
+    "INVESTIGACIÓN OPERATIVA (TA012)",
     "LEGISLACIÓN Y EJERCICIO PROFESIONAL (TC002)",
+    "MATERIALES Y APLICACIONES I (TB012)",
+    "ORGANIZACIÓN Y DIRECCIÓN EMPRESARIA (TA010)",
+    "PRINCIPIOS DE INGENIERÍA INDUSTRIAL (TB010)",
+    "PROBABILIDAD (CB004)",
+    "PROYECTO INDUSTRIAL (TA017)",
+    "QUÍMICA BÁSICA (CB040)",
+    "SISTEMAS CONTABLES Y GESTIÓN DE COSTOS (TA013)",
+    "TRANSFORMACIÓN DE LA ENERGÍA (TB013)",
+    "TRANSFORMACIÓN DE MATERIALES (TB017)",
 ]
 
 ARCHIVO = "pedidos.csv"
-COLUMNAS = ["padron", "iniciales", "nombre", "mail", "telefono", "materia", "curso_actual", "curso_deseado", "genero", "fecha", "vencimiento", "activo"]
+COLUMNAS = [
+    "padron", "iniciales", "nombre", "mail", "telefono",
+    "materia", "curso_actual", "curso_deseado", "genero",
+    "fecha", "vencimiento", "activo",
+]
 DIAS_VENCIMIENTO = 15
 
 if not os.path.exists(ARCHIVO):
     pd.DataFrame(columns=COLUMNAS).to_csv(ARCHIVO, index=False)
+
 
 def cargar_datos():
     df = pd.read_csv(ARCHIVO)
@@ -57,12 +82,235 @@ def cargar_datos():
         df.to_csv(ARCHIVO, index=False)
     return df
 
-st.markdown("<p style='color:#6b7280; font-size:1rem; margin-bottom:0;'>Facultad de Ingeniería - UBA</p>", unsafe_allow_html=True)
-st.title("Cambio de Curso")
 
-# ─── Sección 1: Cargar pedido ────────────────────────────────────────────────
+# ── Global CSS ────────────────────────────────────────────────────────────────
+st.markdown("""
+<style>
+/* Remove top padding so header sits flush */
+.block-container { padding-top: 0 !important; }
+
+/* Full-width header / footer hack */
+.fiuba-header, .fiuba-footer {
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    box-sizing: border-box;
+}
+
+/* Header bar */
+.fiuba-header {
+    background: #0A2A5E;
+    padding: 1rem 3rem;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 1.8rem;
+}
+.fiuba-header-text .title {
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 1.05rem;
+    line-height: 1.2;
+}
+.fiuba-header-text .subtitle {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.82rem;
+    line-height: 1.2;
+}
+
+/* Footer */
+.fiuba-footer {
+    background: #f3f4f6;
+    padding: 1.2rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 3rem;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-top: 1px solid #e5e7eb;
+}
+.fiuba-footer .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #374151;
+    font-size: 0.85rem;
+}
+.fiuba-footer .footer-contact {
+    font-size: 0.85rem;
+    color: #374151;
+}
+.fiuba-footer a { color: #E8743B; text-decoration: none; font-weight: 600; }
+.fiuba-footer a:hover { text-decoration: underline; }
+
+/* Section card headers */
+.section-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 0.6rem;
+}
+.section-icon {
+    background: #EAF2FB;
+    border-radius: 10px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+.section-title-wrap h2 {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #111827;
+    line-height: 1.2;
+}
+.section-accent {
+    height: 3px;
+    width: 56px;
+    background: #E8743B;
+    border-radius: 2px;
+    margin-top: 4px;
+}
+
+/* Form cards */
+[data-testid="stForm"] {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 1.4rem 1.6rem !important;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    border: 1px solid #e9ecef;
+    margin-top: 0.5rem;
+}
+
+/* Input field styling */
+.stTextInput > div > div > input {
+    background-color: #f8f9fa !important;
+    border: 1.5px solid #dee2e6 !important;
+    border-radius: 8px !important;
+    color: #1a1a1a !important;
+}
+.stTextInput > div > div > input:focus {
+    border-color: #E8743B !important;
+    box-shadow: 0 0 0 2px rgba(232,116,59,0.15) !important;
+}
+.stSelectbox > div > div {
+    background-color: #f8f9fa !important;
+    border: 1.5px solid #dee2e6 !important;
+    border-radius: 8px !important;
+}
+</style>
+""", unsafe_allow_html=True)
+
+# ── Header bar ────────────────────────────────────────────────────────────────
+st.markdown(f"""
+<div class="fiuba-header">
+    {LOGO_LG}
+    <div class="fiuba-header-text">
+        <div class="title">Facultad de Ingeniería</div>
+        <div class="subtitle">Universidad de Buenos Aires</div>
+    </div>
+</div>
+""", unsafe_allow_html=True)
+
+# ── Page title ────────────────────────────────────────────────────────────────
+st.markdown(
+    "<p style='color:#E8743B;font-size:0.72rem;font-weight:700;"
+    "letter-spacing:2.5px;margin-bottom:2px;'>SERVICIOS ACADÉMICOS</p>",
+    unsafe_allow_html=True,
+)
+st.title("Cambio de Curso")
+st.markdown(
+    "Esta herramienta te permite encontrar compañeros que quieran hacer el intercambio inverso "
+    "de curso en la misma materia. **Empezá buscando** si ya hay alguien con quien intercambiar — "
+    "no necesitás registrarte para buscar. "
+    "Si encontrás a alguien, contactalos directamente por mail o teléfono para coordinar el cambio con la secretaría. "
+    "Si no hay resultados todavía, publicá tu pedido para que otros te encuentren — "
+    "los pedidos se publican por 15 días y podés darte de baja en cualquier momento "
+    "ingresando tu **Padrón** e **Iniciales de tu nombre** en la sección correspondiente."
+)
+
+# ─── Sección 1: Buscar pedidos compatibles (ahora primero) ───────────────────
 st.divider()
-st.header("📋 Cargar mi pedido")
+st.markdown("""
+<div class="section-head">
+    <div class="section-icon">🔍</div>
+    <div class="section-title-wrap">
+        <h2>Buscar pedidos compatibles</h2>
+        <div class="section-accent"></div>
+    </div>
+</div>
+""", unsafe_allow_html=True)
+
+with st.form("form_busqueda"):
+    buscar_materia = st.selectbox("Materia que querés buscar", MATERIAS)
+
+    col_bact, col_bdes = st.columns(2)
+    with col_bact:
+        buscar_curso_actual = st.text_input("Tu curso actual")
+    with col_bdes:
+        buscar_curso_deseado = st.text_input("Curso al que querés inscribirte")
+
+    buscar = st.form_submit_button("🔍 Buscar", use_container_width=True)
+
+if buscar:
+    if not buscar_materia:
+        st.error("Ingresá al menos la materia para buscar.")
+    else:
+        df = cargar_datos()
+        activos = df[df["activo"] == True].copy()
+
+        resultado = activos[
+            activos["materia"].str.lower().str.contains(buscar_materia.strip().lower())
+        ]
+
+        if buscar_curso_actual.strip():
+            resultado = resultado[
+                resultado["curso_actual"]
+                .str.lower()
+                .str.contains(buscar_curso_actual.strip().lower())
+            ]
+
+        if buscar_curso_deseado.strip():
+            resultado = resultado[
+                resultado["curso_deseado"]
+                .str.lower()
+                .str.contains(buscar_curso_deseado.strip().lower())
+            ]
+
+        if resultado.empty:
+            st.info(
+                "No hay nadie todavía con ese pedido. "
+                "¿Querés publicar el tuyo para que te encuentren cuando aparezca alguien?"
+            )
+        else:
+            st.success(f"Se encontraron {len(resultado)} pedido(s):")
+            for _, row in resultado.iterrows():
+                with st.expander(f"{row['nombre']} — {row['materia']}"):
+                    st.markdown(f"**Curso actual:** {row['curso_actual']}")
+                    st.markdown(f"**Curso deseado:** {row['curso_deseado']}")
+                    st.markdown(f"**Género:** {row['genero']}")
+                    st.markdown(f"**Mail:** {row['mail']}")
+                    if row["telefono"]:
+                        st.markdown(f"**Teléfono:** {row['telefono']}")
+                    st.markdown(
+                        f"**Publicado:** {row['fecha']} — Vence: {str(row['vencimiento'])[:16]}"
+                    )
+
+# ─── Sección 2: Cargar pedido ─────────────────────────────────────────────────
+st.divider()
+st.markdown("""
+<div class="section-head">
+    <div class="section-icon">📋</div>
+    <div class="section-title-wrap">
+        <h2>Cargar mi pedido</h2>
+        <div class="section-accent"></div>
+    </div>
+</div>
+""", unsafe_allow_html=True)
 
 with st.form("form_pedido"):
     nombre = st.text_input("Nombre")
@@ -71,7 +319,7 @@ with st.form("form_pedido"):
     with col_padron:
         padron = st.text_input("Padrón")
     with col_iniciales:
-        iniciales = st.text_input("Iniciales (ej: JP)")
+        iniciales = st.text_input("Iniciales de tu nombre (ej: JP)")
 
     col_mail, col_tel = st.columns([3, 2])
     with col_mail:
@@ -87,13 +335,25 @@ with st.form("form_pedido"):
     with col_deseado:
         curso_deseado = st.text_input("Curso deseado (ej: Curso B - Turno tarde)")
 
-    genero = st.selectbox("Género", ["Prefiero no decir", "Femenino", "Masculino", "Otro"])
-    acepto = st.checkbox("Acepto que mis datos de contacto sean visibles para otros usuarios que busquen cambio de curso")
+    genero = st.selectbox(
+        "Género", ["Prefiero no decir", "Femenino", "Masculino", "Otro"]
+    )
+    acepto = st.checkbox(
+        "Acepto que mis datos de contacto sean visibles para otros usuarios que busquen cambio de curso"
+    )
 
-    enviado = st.form_submit_button("Enviar pedido", use_container_width=True)
+    enviado = st.form_submit_button("📨 Enviar pedido", use_container_width=True)
 
     if enviado:
-        if not nombre or not padron or not iniciales or not mail or not materia or not curso_actual or not curso_deseado:
+        if (
+            not nombre
+            or not padron
+            or not iniciales
+            or not mail
+            or not materia
+            or not curso_actual
+            or not curso_deseado
+        ):
             st.error("Por favor completá todos los campos obligatorios.")
         elif not padron.strip().isdigit():
             st.error("El Padrón debe contener solo números.")
@@ -119,69 +379,29 @@ with st.form("form_pedido"):
             }])
             df = pd.concat([df, nueva_fila], ignore_index=True)
             df.to_csv(ARCHIVO, index=False)
-            st.success("¡Pedido enviado! Para darte de baja cuando quieras, usá tu Padrón e Iniciales.")
+            st.success(
+                "¡Pedido enviado! Para darte de baja cuando quieras, usá tu Padrón e Iniciales."
+            )
 
-# ─── Sección 2: Buscar pedidos compatibles ───────────────────────────────────
+# ─── Sección 3: Dar de baja ───────────────────────────────────────────────────
 st.divider()
-st.header("🔍 Buscar pedidos compatibles")
-
-with st.form("form_busqueda"):
-    buscar_materia = st.selectbox("Materia que querés buscar", MATERIAS)
-
-    col_bact, col_bdes = st.columns(2)
-    with col_bact:
-        buscar_curso_actual = st.text_input("Tu curso actual")
-    with col_bdes:
-        buscar_curso_deseado = st.text_input("Curso al que querés inscribirte")
-
-    buscar = st.form_submit_button("Buscar", use_container_width=True)
-
-if buscar:
-    if not buscar_materia:
-        st.error("Ingresá al menos la materia para buscar.")
-    else:
-        df = cargar_datos()
-        activos = df[df["activo"] == True].copy()
-
-        resultado = activos[
-            activos["materia"].str.lower().str.contains(buscar_materia.strip().lower())
-        ]
-
-        if buscar_curso_actual.strip():
-            resultado = resultado[
-                resultado["curso_actual"].str.lower().str.contains(buscar_curso_actual.strip().lower())
-            ]
-
-        if buscar_curso_deseado.strip():
-            resultado = resultado[
-                resultado["curso_deseado"].str.lower().str.contains(buscar_curso_deseado.strip().lower())
-            ]
-
-        if resultado.empty:
-            st.info("No se encontraron pedidos compatibles.")
-        else:
-            st.success(f"Se encontraron {len(resultado)} pedido(s):")
-            for _, row in resultado.iterrows():
-                with st.expander(f"{row['nombre']} — {row['materia']}"):
-                    st.markdown(f"**Curso actual:** {row['curso_actual']}")
-                    st.markdown(f"**Curso deseado:** {row['curso_deseado']}")
-                    st.markdown(f"**Género:** {row['genero']}")
-                    st.markdown(f"**Mail:** {row['mail']}")
-                    if row['telefono']:
-                        st.markdown(f"**Teléfono:** {row['telefono']}")
-                    st.markdown(f"**Publicado:** {row['fecha']} — Vence: {str(row['vencimiento'])[:16]}")
-
-# ─── Sección 3: Dar de baja ──────────────────────────────────────────────────
-st.divider()
-st.header("🗑️ Dar de baja mi pedido")
+st.markdown("""
+<div class="section-head">
+    <div class="section-icon">🗑️</div>
+    <div class="section-title-wrap">
+        <h2>Dar de baja mi pedido</h2>
+        <div class="section-accent"></div>
+    </div>
+</div>
+""", unsafe_allow_html=True)
 
 with st.form("form_baja"):
     col_bp, col_bi = st.columns(2)
     with col_bp:
         baja_padron = st.text_input("Padrón")
     with col_bi:
-        baja_iniciales = st.text_input("Iniciales")
-    baja = st.form_submit_button("Dar de baja", use_container_width=True)
+        baja_iniciales = st.text_input("Iniciales de tu nombre")
+    baja = st.form_submit_button("🗑️ Dar de baja", use_container_width=True)
 
     if baja:
         if not baja_padron.strip() or not baja_iniciales.strip():
@@ -189,9 +409,9 @@ with st.form("form_baja"):
         else:
             df = cargar_datos()
             mask = (
-                (df["padron"].astype(str) == baja_padron.strip()) &
-                (df["iniciales"].str.upper() == baja_iniciales.strip().upper()) &
-                (df["activo"] == True)
+                (df["padron"].astype(str) == baja_padron.strip())
+                & (df["iniciales"].str.upper() == baja_iniciales.strip().upper())
+                & (df["activo"] == True)
             )
             if mask.sum() == 0:
                 st.error("No se encontró un pedido activo con ese Padrón e Iniciales.")
@@ -199,3 +419,16 @@ with st.form("form_baja"):
                 df.loc[mask, "activo"] = False
                 df.to_csv(ARCHIVO, index=False)
                 st.success("Tu pedido fue dado de baja correctamente.")
+
+# ── Footer ────────────────────────────────────────────────────────────────────
+st.markdown(f"""
+<div class="fiuba-footer">
+    <div class="footer-brand">
+        {LOGO_SM}
+        <span>Facultad de Ingeniería / Universidad de Buenos Aires</span>
+    </div>
+    <div class="footer-contact">
+        ¿Necesitás ayuda? <a href="mailto:mcaffoz@fi.uba.ar">Contactanos</a>
+    </div>
+</div>
+""", unsafe_allow_html=True)
