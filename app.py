@@ -169,8 +169,8 @@ def cargar_datos():
 # ── Global CSS ────────────────────────────────────────────────────────────────
 st.markdown("""
 <style>
-/* Remove top padding so header sits flush */
-.block-container { padding-top: 0 !important; }
+/* Push content below Streamlit's fixed toolbar (~3.75rem tall) */
+.block-container { padding-top: 3.75rem !important; }
 
 /* Full-width header / footer hack */
 .fiuba-header, .fiuba-footer {
